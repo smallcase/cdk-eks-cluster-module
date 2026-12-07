@@ -77,4 +77,13 @@ for (const [action, sha] of Object.entries(ACTION_PINS)) {
   project.github?.actions.set(action, `${action}@${sha}`);
 }
 
+// jsii-pacmak's python build breaks on the newest Python that `3.x` resolves to
+// (TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'color'),
+// so pin the Python used to package and publish the python artifact.
+const PYTHON_VERSION = '3.13';
+for (const [workflow, job] of [['build', 'package-python'], ['release', 'release_pypi']]) {
+  const file = project.github?.tryFindWorkflow(workflow)?.file;
+  file?.addOverride(`jobs.${job}.steps.1.with.python-version`, PYTHON_VERSION);
+}
+
 project.synth();
