@@ -86,4 +86,12 @@ for (const [workflow, job] of [['build', 'package-python'], ['release', 'release
   file?.addOverride(`jobs.${job}.steps.1.with.python-version`, PYTHON_VERSION);
 }
 
+// GitHub blocks `pull_request_target` on public repositories by default, so run the
+// PR title lint on `pull_request` instead (it only reads the PR title).
+const prLint = project.github?.tryFindWorkflow('pull-request-lint')?.file;
+prLint?.addOverride('on.pull_request', {
+  types: ['labeled', 'opened', 'synchronize', 'reopened', 'ready_for_review', 'edited'],
+});
+prLint?.addDeletionOverride('on.pull_request_target');
+
 project.synth();
