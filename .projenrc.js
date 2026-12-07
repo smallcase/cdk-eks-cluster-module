@@ -3,11 +3,6 @@ const { NpmAccess } = require('projen/lib/javascript');
 
 const CDK_VERSION = '2.169.0';
 const project = new AwsCdkConstructLibrary({
-  buildWorkflow: false,
-  stale: false,
-  githubOptions: {
-    pullRequestLint: false,
-  },
   author: '@InfraTeam',
   authorAddress: 'bharat.parmar@smallcase.com',
   cdkVersion: `${CDK_VERSION}`,
@@ -49,7 +44,7 @@ const project = new AwsCdkConstructLibrary({
   npmAccess: NpmAccess.PUBLIC,
   releaseToNpm: true,
   releaseEveryCommit: true,
-  depsUpgrade: false,
+  depsUpgrade: true,
   licensed: true, /* Indicates if a license should be added. */
   dependabot: false, /* Include dependabot configuration. */
   mergify: false, /* Adds mergify configuration. */
